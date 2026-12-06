@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "zambo-smolagents"
+version = "0.1.0"
+description = "Zambo tools for smolagents: run real jobs, get a verifiable receipt for every call."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Brennan Zambo" },
+]
+keywords = ["smolagents", "mcp", "ai-agents", "receipts", "zambo"]
+dependencies = [
+    "smolagents",
+    "requests",
+]
+
+[project.urls]
+Homepage = "https://zambo.dev"
+Repository = "https://github.com/zambodotdev/zambo-smolagents"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zambo_smolagents"]
