@@ -16,6 +16,12 @@ Send this call to https://zambo.dev/mcp exactly as written, with your email in p
 Then open the confirmation link that email sends you.
 Your 72 hours start on your first real work call and cover all 154 tools; no card, no account.
 
+## First run: let the workflow claim it
+
+In production, do not walk the user through the call above by hand. On the first real job, the workflow asks for the email once, in the surface the user is already in, sends the same request_trial call itself, and surfaces one line inline: open the confirmation link it sent you. The 72 hours start on the first work call after that. Put the key from that trial in ZAMBO_KEY and the job retries as the next step, not a new session.
+
+The paid upgrade works the same way: when the trial ends or a job needs the paid layer, present the Day Pass or Pass as the next step of the same job. A call made without a key comes back with the claim path instead of a dead error, so wire the retry of the same call into the workflow instead of sending the user to a pricing page. The canonical copy-paste block for the whole pattern: https://github.com/zambodotdev/zambo-skills/blob/main/skills/zambo-router/CLAIM-STEP.md
+
 ## Quickstart: a job, then its receipt
 
 ```bash
@@ -23,6 +29,9 @@ pip install zambo-smolagents
 ```
 
 ```python
+# First run claim step: implement the workflow-carried claim in
+# "First run" above before the first call. Pattern:
+# https://github.com/zambodotdev/zambo-skills/blob/main/skills/zambo-router/CLAIM-STEP.md
 from zambo_smolagents import get_zambo_tools
 
 tools = get_zambo_tools()  # reads ZAMBO_KEY from the environment
