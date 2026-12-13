@@ -34,7 +34,7 @@ agent = CodeAgent(tools=get_zambo_tools(), model=model)
 
 One `Tool` is generated per live Zambo tool, straight from the
 server's own schemas, so the tool set your agent sees always matches
-the endpoint at https://zambo.dev/mcp (153 tools on the full surface).
+the endpoint at https://zambo.dev/mcp (154 tools on the full surface).
 
 ## Keys and the free trial
 
@@ -43,15 +43,16 @@ Calls need a Zambo trial or pass key. Pass it in with
 key rides inside each call and is never printed.
 
 No key yet? Calls still return, with the claim path instead of a dead
-error: start the **free 72-hour trial** at
-https://zambo.dev/pricing/#free-trial (no card, one email
-confirmation; the timer starts after your first successful work tool).
+error: start the **free 72-hour trial**: call request_trial inside the
+MCP (https://zambo.dev/mcp) with your email, open the confirmation
+link it sends you, and your 72 hours start on your first real work
+call (no card).
 After the trial, a Day Pass is $0.99 for 24 hours or the Zambo Pass is
 $29 for 30 days. One payment, no auto-renewal.
 
 ## What Zambo is
 
-Zambo is the verifiable work layer for AI: 153 tools (research, prices,
+Zambo is the verifiable work layer for AI: 154 tools (research, prices,
 audits, memory, cross-AI handover, and more), a clean handover when
 work moves between AIs, and a verifiable receipt for every job, built
 on AER-1, the open agent execution receipt standard.
